@@ -541,6 +541,7 @@ document.getElementById('selectAllCauses').addEventListener('click', function() 
         filteringLinearityAndYear();
     });
 });
+    
     // PART 5: DRAWING THE LEGEND WITH P5.JS
     
     // p5.js is used here to draw a legend on top of the MapLibre map
@@ -556,7 +557,7 @@ document.getElementById('selectAllCauses').addEventListener('click', function() 
 
       // legend panel
       const x = 10, y = 10;
-      const legendWidth = 230, legendHeight = 150;
+      const legendWidth = 230, legendHeight = 185;
       noStroke();
       fill(255, 255, 255, 220);
       rect(x, y, legendWidth, legendHeight, 5);
