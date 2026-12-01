@@ -118,7 +118,10 @@
   <div id="map"></div>
   <!-- creating a container called "controls", which include a reset button and a dropdown menu -->
   <div id="controls">
-        
+    
+    <!-- creating the text label for heading -->
+    <!-- <h3>All Fuel Treatment Filtering Options</h3> -->
+    
     <!-- creating the reset button, drawing from the Filtering MapLibre tutorial of Day 14 -->
     <button id="resetButton">Reset All Records</button>
 
@@ -196,22 +199,25 @@
       zoom: 5.2
     });
 
-    // PART 1: POPUP FUNCTION FOR CLICKED TREATMENT POLYGONS
+    // PART 1.1: POPUP FUNCTION FOR CLICKED TREATMENT POLYGONS
 
     // Adapted from the onEachTree function of Day 13 slides, where,
     // when a treatment polygon is clicked, MapLibre runs onEachTreatment,
     // which shows the treatment's type, year, and name:
 
-    function onEachTreatment(e) {
+    function onEachTreatment(e) { // e is the event object that represents a click
       const treatment = e.features[0].properties;
+      // worth noting that the property e.features[0] always selects the top feature of a click,
+      // meaning that if there are two overlaying features, only the top most is selected.
       let name; // declaring the treatment name variable without assignment
       if (treatment.TREAT_NAME) {
         name = treatment.TREAT_NAME;
-      } else { // If the feature does not have a TREAT_NAME, it is labelled 'unnamed project'.
+      }
+      else { // If the feature does not have a TREAT_NAME, it is labelled 'unnamed project'.
         name = 'unnamed project';
       }
       const popup = new maplibregl.Popup();
-      popup.setLngLat(e.lngLat);
+      popup.setLngLat(e.lngLat); // sets the pop up's coordinates to the coordinates of the click object
       popup.setHTML( // using the setHTML method instead of setText in the class example to enable line switch 
         'Name: ' + name + '<br>' +
         'Type: ' + treatment.Treatment_Type + '<br>' +
@@ -228,7 +234,34 @@
     // ca_treatments_fill has been read in as a layer object from the style json
     // now, everytime a treatment polygon is clicked, it will run onEachTreatment
     map.on('click', 'ca_treatments_fill', onEachTreatment);
-   
+    
+    // PART 1.2: POPUP FUNCTION FOR CLICKED WILDFIRE POLYGONS
+
+    // Applies the same workflow as in section 1.1
+
+    function onEachWildfire(e) { // e is the event object that represents a click
+      const wildfire = e.features[0].properties;
+      // worth noting that the property e.features[0] always selects the top feature of a click,
+      // meaning that if there are two overlaying features, only the top most is selected.
+      let name; // declaring a variable for wildfire name
+      if (wildfire.FIRE_NAME) {
+        name = wildfire.FIRE_NAME;
+      }
+      else { // If FIRE_NAME is absent for a feature, it gets labelled 'unnamed fire'.
+        name = 'unnamed fire';
+      }
+      const popup = new maplibregl.Popup();
+      popup.setLngLat(e.lngLat); // sets the pop up's coordinates to the coordinates of the click object
+      popup.setHTML( // using the setHTML method instead of setText in the class example to enable line switch
+        'Name: ' + name + '<br>' +
+        'Year: ' + wildfire.YEAR_ + '<br>' +
+        'Burn Area: ' + wildfire.GIS_ACRES + ' Acres'
+      );
+      popup.addTo(map);
+    }
+
+    map.on('click', 'ca_wildfires_fill', onEachWildfire);
+    
     // PART 2: FILTERING FUNCTION FOR THE DROPDOWN MENU AND YEAR SLIDER
 
     // Filters the treatment polygons by Linearity_Class when the dropdown changes.
@@ -530,15 +563,23 @@ document.getElementById('selectAllCauses').addEventListener('click', function() 
 
       // title font
       fill(20);
-      textSize(13);
+      textSize(12);
       textStyle(BOLD);
-      text("Prescribed Fire Treatments in California (2010-2025)", x + 10, y + 8, legendWidth - 20, 40);
+      text("Historical Wildfires and Prescribed Fire Treatments in California (2010-2025)", x + 10, y + 8, legendWidth - 20, 50);
       textStyle(NORMAL);
 
       // text font
       textSize(12);
       fill(70);
-      text("Treatment type:", x + 10, y + 55);
+
+      noStroke();
+      fill(255, 140, 133);
+      rect(x + 10, y + 58, 14, 14, 2);
+      fill(0);
+      textSize(12);
+      text("Historical Wildfires", x + 30, y + 70);
+
+      text("Fuel Treatment Type:", x + 10, y + 90);
 
       // an array of the four treatment types
       const treatment_rows = [
@@ -549,12 +590,12 @@ document.getElementById('selectAllCauses').addEventListener('click', function() 
       ];
 
       // positioning and labelling the four legend entries
-      let row_y_position = y + 65;
+      let row_y_position = y + 100;
       for (const [label, r, g, b] of treatment_rows) {
         noStroke();
         fill(r, g, b);
         rect(x + 10, row_y_position, 14, 14, 2);
-        fill(20);
+        fill(0);
         textSize(12);
         text(label, x + 30, row_y_position + 13);
         row_y_position = row_y_position + 20;
