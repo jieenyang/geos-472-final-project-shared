@@ -255,7 +255,7 @@
       popup.setHTML( // using the setHTML method instead of setText in the class example to enable line switch
         'Name: ' + name + '<br>' +
         'Year: ' + wildfire.YEAR_ + '<br>' +
-        'Burned Area (acres): ' + wildfire.GIS_ACRES
+        'Burned Area (Acres): ' + wildfire.GIS_ACRES
       );
       popup.addTo(map);
     }
@@ -566,7 +566,7 @@ document.getElementById('selectAllCauses').addEventListener('click', function() 
       fill(20);
       textSize(12);
       textStyle(BOLD);
-      text("Historical Wildfires and Prescribed Fire Treatments in California (2010-2025)", x + 10, y + 8, legendWidth - 20, 50);
+      text("Historical Wildfires and Prescribed Fire Fuel Treatments in California (2010-2025)", x + 10, y + 8, legendWidth - 20, 50);
       textStyle(NORMAL);
 
       // text font
