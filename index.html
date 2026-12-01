@@ -7,6 +7,8 @@
   <link href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.css" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/p5@1.11.13/lib/p5.min.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/nouislider@15.8.1/dist/nouislider.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/nouislider@15.8.1/dist/nouislider.min.js"></script>
   <style>
     body { margin: 0; }
     #map { position: absolute; inset: 0; }
@@ -39,9 +41,78 @@
       font-weight: 600;
       margin: 0;
     }
+    /* Styling the year range slider */
+#yearSlider, #acreSlider {
+    margin: 12px 12px 6px;
+    height: 10px;
+    background: #e0e0e0;
+}
+
+/* Colouring the selected year range */
+#yearSlider .noUi-connect, #acreSlider .noUi-connect {
+    background: #496b85;
+}
+
+/* Styling the two slider handles */
+#yearSlider .noUi-handle, #acreSlider .noUi-handle {
+    width: 18px;
+    height: 18px;
+    right: -9px;
+    top: -5px;
+    border-radius: 50%;
+    background: white;
+    border: 2px solid #496b85;
+    box-shadow: none;
+}
+
+/* Removing the default markings on the handles */
+#yearSlider .noUi-handle::before,
+#yearSlider .noUi-handle::after,
+#acreSlider .noUi-handle::before,
+#acreSlider .noUi-handle::after {
+    display: none;
+}
+
+/* Styling the displayed year range */
+#yearLabel, #acreLabel {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+}
+    /* Styling the wildfire cause dropdown */
+#causeDropdown {
+    background: white;
+    border: 1px solid #aaaaaa;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+#causeSummary {
+    padding: 6px;
+    cursor: pointer;
+}
+
+/* Making the list scrollable */
+#causeOptions {
+    max-height: 180px;
+    overflow-y: auto;
+    padding: 6px;
+}
+
+/* Displaying each cause on a separate line */
+#causeOptions label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 0;
+}
+
+#causeOptions button {
+    font-size: 11px;
+    margin-bottom: 5px;
+}
   </style>
 </head>
-  
 <body>
   <!-- creating a container with the id "map", which Maplibre will later supply the style json to. -->
   <div id="map"></div>
@@ -72,12 +143,44 @@
       <option value="Ambiguous">Ambiguous</option>
     </select>
     
-    <!-- creating the year slider, referencing the slider example from Day 16 slides -->
-    <input type="range" id="yearSlider" min="2010" max="2025" value="2010" step="1">
-    <span id="yearLabel">2010</span>
+<!-- Creating a double-ended slider for the year range -->
+<label>Year Range:</label>
+<div id="yearSlider"></div>
+<div id="yearLabel">2010 – 2025</div>
+<!-- Creating a range slider for wildfire size -->
+<label>Wildfire Size (Acres):</label>
+<div id="acreSlider"></div>
+<div id="acreLabel">All sizes</div>
+    
+<!-- Creating a multiple-selection dropdown for wildfire causes -->
+<label>Wildfire Cause:</label>
 
-    <label>To select by year exclusively, <br>  set geometry to "All". </label>
+<details id="causeDropdown">
+    <summary id="causeSummary">All causes</summary>
 
+    <div id="causeOptions">
+        <button type="button" id="selectAllCauses">Select All</button>
+        <button type="button" id="clearAllCauses">Clear All</button>
+
+        <label><input type="checkbox" value="1" checked> Lightning</label>
+        <label><input type="checkbox" value="2" checked> Equipment Use</label>
+        <label><input type="checkbox" value="3" checked> Smoking</label>
+        <label><input type="checkbox" value="4" checked> Campfire</label>
+        <label><input type="checkbox" value="5" checked> Debris</label>
+        <label><input type="checkbox" value="6" checked> Railroad</label>
+        <label><input type="checkbox" value="7" checked> Arson</label>
+        <label><input type="checkbox" value="8" checked> Playing with fire</label>
+        <label><input type="checkbox" value="9" checked> Miscellaneous</label>
+        <label><input type="checkbox" value="10" checked> Vehicle</label>
+        <label><input type="checkbox" value="11" checked> Powerline</label>
+        <label><input type="checkbox" value="12" checked> Firefighter Training</label>
+        <label><input type="checkbox" value="13" checked> Non-Firefighter Training</label>
+        <label><input type="checkbox" value="14" checked> Unknown/Unidentified</label>
+        <label><input type="checkbox" value="15" checked> Structure</label>
+        <label><input type="checkbox" value="16" checked> Aircraft</label>
+        <label><input type="checkbox" value="17" checked> Volcanic</label>
+    </div>
+</details>
     <!-- creating the checkbox for satellite view: https://www.w3schools.com/tags/att_input_type_checkbox.asp -->
     <label>
       Turn on Satellite View:
@@ -128,7 +231,7 @@
     // ca_treatments_fill has been read in as a layer object from the style json
     // now, everytime a treatment polygon is clicked, it will run onEachTreatment
     map.on('click', 'ca_treatments_fill', onEachTreatment);
-
+   
     // PART 2: FILTERING FUNCTION FOR THE DROPDOWN MENU AND YEAR SLIDER
 
     // Filters the treatment polygons by Linearity_Class when the dropdown changes.
@@ -138,19 +241,134 @@
     const yearSlider = document.getElementById('yearSlider');
     const yearLabel = document.getElementById('yearLabel');
     // bringing in the html elements
+    // creating slider
+    noUiSlider.create(yearSlider, {
+      start: [2010, 2025],
+      connect: true,
+      step: 1,
+      range: {
+      min: 2010,
+      max: 2025
+  }
+});
+    // Bringing in the wildfire size slider and label
+const acreSlider = document.getElementById('acreSlider');
+const acreLabel = document.getElementById('acreLabel');
 
+    // Bringing in the wildfire cause dropdown elements
+const causeOptions = document.getElementById('causeOptions');
+const causeSummary = document.getElementById('causeSummary');
+
+// Retrieving all of the wildfire cause checkboxes
+const causeCheckboxes = causeOptions.querySelectorAll(
+    'input[type="checkbox"]'
+);
+
+// Creating a double-ended slider for wildfire size
+noUiSlider.create(acreSlider, {
+    start: [0, 1000000],
+    connect: true,
+    range: {
+        'min': [0, 1],
+        '25%': [1000, 100],
+        '50%': [10000, 1000],
+        '75%': [100000, 10000],
+        'max': 1000000
+    }
+});
     function filteringLinearityAndYear() {
       const linearitySelection = linearityDropdown.value; // takes the value of the selection
-      const yearSelection = Number(yearSlider.value); // converts the slider values (text) into number, like in the Day 16 slides.
-
-      yearLabel.textContent = yearSelection;
+      const values = yearSlider.noUiSlider.get();
+      const minimum = Number(values[0]);
+      const maximum = Number(values[1]);
+     // const yearSelection = Number(yearSlider.value); // converts the slider values (text) into number, like in the Day 16 slides.
+yearLabel.textContent =
+        minimum.toFixed(0) + ' – ' + maximum.toFixed(0);
+    //  yearLabel.textContent = yearSelection;
       // updating the label to show the year selected, like in the Day 16 slides.
 
       // Filtering for year:
-      const yearFilter = ['==', ['get', 'YEAR'], yearSelection];
-      // The filter searches directly in the GeoJSON linked as source in my style json file.
-      // Unlike the Day 14 example which uses 'in' to checking whether a substring is within the string, 
-      // here I use '==' to check if YEAR matches directly with the numbers from yearSelection
+        const yearFilter = ['all', ['>=', ['get', 'YEAR'], minimum], ['<=', ['get', 'YEAR'], maximum]];
+      // Filtering wildfire perimeters using the same year range
+const wildfireYearFilter = ['all',
+    ['>=', ['get', 'YEAR_'], minimum],
+    ['<=', ['get', 'YEAR_'], maximum]
+];
+
+// Retrieving the selected minimum and maximum wildfire sizes
+const acreValues = acreSlider.noUiSlider.get();
+const minimumAcres = Number(acreValues[0]);
+const maximumAcres = Number(acreValues[1]);
+
+// Creating an array of the selected wildfire causes
+const selectedCauses = [];
+
+for (const checkbox of causeCheckboxes) {
+    if (checkbox.checked) {
+        selectedCauses.push(checkbox.value);
+    }
+}
+
+// Updating the dropdown heading
+if (selectedCauses.length === causeCheckboxes.length) {
+    causeSummary.textContent = 'All causes';
+} else if (selectedCauses.length === 0) {
+    causeSummary.textContent = 'No causes selected';
+} else {
+    causeSummary.textContent =
+        selectedCauses.length + ' causes selected';
+}
+      // Displaying the selected wildfire size range
+if (minimumAcres === 0 && maximumAcres === 1000000) {
+    acreLabel.textContent = 'All sizes';
+} else if (maximumAcres === 1000000) {
+    acreLabel.textContent =
+        minimumAcres.toLocaleString('en-CA') + '+ acres';
+} else {
+    acreLabel.textContent =
+        minimumAcres.toLocaleString('en-CA') + ' – ' +
+        maximumAcres.toLocaleString('en-CA') + ' acres';
+}
+      
+    // Filtering wildfires by their recorded area in acres
+const wildfireSizeFilter = ['all',
+    ['has', 'GIS_ACRES'],
+    ['!=', ['get', 'GIS_ACRES'], null],
+    ['>=', ['get', 'GIS_ACRES'], minimumAcres]
+];
+
+// Only apply an upper limit if the handle is below the maximum
+if (maximumAcres < 1000000) {
+    wildfireSizeFilter.push(
+        ['<=', ['get', 'GIS_ACRES'], maximumAcres]
+    );
+}
+
+// Combining the different wildfire filters to work simultaneously
+const combinedWildfireFilter = ['all', wildfireYearFilter];
+
+// Adding the size filter if a specific range is selected
+if (minimumAcres !== 0 || maximumAcres !== 1000000) {
+    combinedWildfireFilter.push(wildfireSizeFilter);
+}
+
+// Adding the cause filter if not all causes are selected
+if (selectedCauses.length === 0) {
+    combinedWildfireFilter.push(['literal', false]);
+} else if (selectedCauses.length < causeCheckboxes.length) {
+
+    const wildfireCauseFilter = ['in',
+        ['to-string', ['get', 'CAUSE']],
+        ['literal', selectedCauses]
+    ];
+
+    combinedWildfireFilter.push(wildfireCauseFilter);
+}
+
+// Applying the combined filters to wildfire perimeters
+map.setFilter('ca_wildfires_fill', combinedWildfireFilter);
+      
+      // here I use 'all' to check if YEAR matches within the maximum and minimum of the slider.
       // As a result, the syntax is slightly different, changing from ['in', value, property] to ['==', property, value].
 
       // Filtering for linearity without linearity selection:
@@ -180,8 +398,8 @@
     // Because the 'change' event only triggers when I select a different option from the dropdown.
     // Otherwise, if I were to use 'click', the event actually got triggered when I clicked on the dropdown itself,
     // not when I change to a new Linearity_Class.
-
-    yearSlider.addEventListener('input', filteringLinearityAndYear);
+  
+   // yearSlider.addEventListener('input', filteringLinearityAndYear);
     // Similarly, adding an event listener for the year slider, just like in the Day 16 tutorial.
     // If I drag across multiple years at once, 'change' will only update once; however, 'input'
     // will update everytime the slider value's step changes.
@@ -191,24 +409,30 @@
     // Again, referencing the Day 14 slides.
     
     function showAllTreatments() {
-      map.setFilter('ca_treatments_fill', null); 
+      
       // In my case, I don't need something like addTrees() in the Day 14 example,
       // because I am not readding the layer from the source every time,
       // but rather directly resetting the filtering setting.
       linearityDropdown.value = ''; 
       // Simultaneously setting the dropdown value to '', which is value of the “All” dropdown option.
 
-      yearSlider.value = 2010;
-      yearLabel.textContent = '2010';
+      // Resetting all wildfire cause checkboxes
+for (const checkbox of causeCheckboxes) {
+    checkbox.checked = true;
+}
+
+      yearSlider.noUiSlider.set([2010, 2025]);
+      acreSlider.noUiSlider.set([0, 1000000]);
       // Setting the slider back to the earliest year, which is the default value.
-      // Though it is not necessary, I think it is more intuitive to reset the slider as well.
-    }
+         }
     
     function showLinearGeometryAllYears() {
       map.setFilter('ca_treatments_fill', ['==', ['get', 'Linearity_Class'], 'Linear']);
       // Filtering to Linear polygons, irrespective of YEAR
       linearityDropdown.value = 'Linear';
       // Simultaneously setting the dropdown's value to linear
+          yearSlider.noUiSlider.set([2010, 2025]);
+// resetting year slider as well
     }
     
     function showNonLinearGeometryAllYears() {
@@ -238,6 +462,7 @@
 
     const showAmbiguousButton = document.getElementById('showAmbiguousButton');
     showAmbiguousButton.addEventListener('click', showAmbiguousGeometryAllYears);
+    
 
     // PART 4: FUNCTION FOR SATELLITE VIEW CHECKBOX
     
@@ -260,6 +485,32 @@
     const satelliteViewCheckbox = document.getElementById('satelliteViewCheckbox');
     satelliteViewCheckbox.addEventListener('change', turnSatelliteViewOnOff);
     
+// Wait until the map has loaded before applying filters
+map.on('load', function() {
+    yearSlider.noUiSlider.on('update', filteringLinearityAndYear);
+    acreSlider.noUiSlider.on('update', filteringLinearityAndYear);
+
+    // Updating the map when a cause is selected or deselected
+    causeOptions.addEventListener('change', filteringLinearityAndYear);
+
+    // Selecting all wildfire causes
+document.getElementById('selectAllCauses').addEventListener('click', function() {
+        for (const checkbox of causeCheckboxes) {
+            checkbox.checked = true;
+        }
+
+        filteringLinearityAndYear();
+    });
+
+    // Deselecting all wildfire causes
+    document.getElementById('clearAllCauses').addEventListener('click', function() {
+        for (const checkbox of causeCheckboxes) {
+            checkbox.checked = false;
+        }
+
+        filteringLinearityAndYear();
+    });
+});
     // PART 5: DRAWING THE LEGEND WITH P5.JS
     
     // p5.js is used here to draw a legend on top of the MapLibre map
