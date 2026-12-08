@@ -1,1 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REPLACE: Essay title — Data centres, power plants and rivers in British Columbia</title>
+<meta name="description" content="REPLACE: one-sentence summary of the essay for search engines and link previews.">
+<style>
+  /* ---------- One place to change the look ---------- */
+  :root {
+    --measure: 68ch;          /* comfortable line length for body text */
+    --map-height: clamp(420px, 70vh, 720px);  /* interactive map height */
+    --ink: #1c1c1e;
+    --ink-soft: #5b5b60;
+    --paper: #fdfcf9;
+    --rule: #dcd8d0;
+    --accent: #2f5d50;        /* deep green — echoes the hydro/watershed theme */
+    --font-body: Georgia, "Times New Roman", serif;
+    --font-ui: system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  /* ---------- Page shell ---------- */
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.65;
+  }
+  main, header.masthead, footer.colophon { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem; }
+
+  /* ---------- Masthead ---------- */
+  header.masthead { padding-top: 3.5rem; padding-bottom: 1rem; }
+  .kicker {
+    font-family: var(--font-ui); font-size: .75rem; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--accent); margin: 0 0 .75rem;
+  }
+  h1 { font-size: clamp(1.9rem, 5vw, 2.9rem); line-height: 1.12; margin: 0 0 1rem; font-weight: 700; }
+  .standfirst { font-size: 1.1875rem; color: var(--ink-soft); margin: 0 0 1.5rem; font-style: italic; }
+  .byline {
+    font-family: var(--font-ui); font-size: .8rem; color: var(--ink-soft);
+    border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+    padding: .7rem 0; margin: 0 0 2.5rem;
+  }
+  .byline span + span::before { content: " · "; margin: 0 .5em; }
+
+  /* ---------- Body sections ---------- */
+  section.section { margin: 0 0 2.5rem; }
+  h2 { font-family: var(--font-ui); font-size: 1.3rem; line-height: 1.25; margin: 0 0 1rem; }
+  h3 { font-family: var(--font-ui); font-size: 1.05rem; margin: 1.75rem 0 .6rem; }
+  section.section p { margin: 0 0 1.1rem; }
+  .lede { font-size: 1.125rem; }
+  a { color: var(--accent); }
+
+  /* ---------- Figures: the interactive map, images, tables ---------- */
+  figure { margin: 2.75rem 0; }
+  figcaption {
+    font-family: var(--font-ui); font-size: .8rem; line-height: 1.5;
+    color: var(--ink-soft); margin-top: .6rem;
+  }
+  figcaption .fig-title { font-weight: 600; color: var(--ink); }
+  .map-frame {
+    border: 1px solid var(--rule); border-radius: 4px; overflow: hidden;
+    background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.06);
+  }
+  .map-frame iframe { display: block; width: 100%; height: var(--map-height); border: 0; }
+  figure.full-bleed {
+    max-width: none; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
+    padding: 0 max(1.25rem, calc(50vw - 50% + 1.25rem));
+  }
+  figure.full-bleed iframe { height: min(85vh, 900px); }
+  figure img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+  .map-note { font-family: var(--font-ui); font-size: .8rem; color: var(--ink-soft); }
+
+  /* ---------- Side note / data & methods box ---------- */
+  aside.data-note {
+    font-family: var(--font-ui); font-size: .875rem; line-height: 1.55;
+    background: #f2efe8; border-left: 3px solid var(--accent);
+    padding: 1.1rem 1.25rem; margin: 2.5rem 0;
+  }
+  aside.data-note h2 { font-size: 1rem; margin-bottom: .6rem; }
+  aside.data-note ul { margin: 0; padding-left: 1.1rem; }
+  aside.data-note li { margin-bottom: .45rem; }
+
+  /* ---------- Static-map fallback (shows only if the iframe cannot load) ---------- */
+  .fallback { display: block; padding: 2rem 1.25rem; text-align: center; font-family: var(--font-ui); font-size: .875rem; }
+
+  /* ---------- Footnotes and colophon ---------- */
+  .footnotes { font-family: var(--font-ui); font-size: .8125rem; color: var(--ink-soft);
+               border-top: 1px solid var(--rule); padding-top: 1.25rem; margin-top: 3rem; }
+  .footnotes ol { padding-left: 1.2rem; }
+  footer.colophon {
+    font-family: var(--font-ui); font-size: .8125rem; color: var(--ink-soft);
+    border-top: 1px solid var(--rule); margin-top: 2.5rem; padding-top: 1.25rem; padding-bottom: 4rem;
+  }
+
+  /* ---------- Print ---------- */
+  @media print {
+    .map-frame iframe { display: none; }                     /* live map cannot print */
+    .fallback-print { display: block !important; }
+    body { background: #fff; }
+  }
+  .fallback-print { display: none; }
+</style>
+</head>
+<body>
+
+<!-- ==========================================================
+     MASTHEAD — title, one-line summary, authors, date
+     ========================================================== -->
+<header class="masthead">
+  <p class="kicker">REPLACE: course / series name</p>
+  <h1>REPLACE: the essay title</h1>
+  <p class="standfirst">REPLACE: Lorem ipsum dolor sit amet, consectetur adipiscing elit — the one
+  sentence that tells a reader what they will learn.</p>
+  <p class="byline">
+    <span>By REPLACE names</span>
+    <span>November 2026</span>
+    <span><a href="./index.html">Open the map full screen</a></span>
+  </p>
+</header>
+
+<main>
+
+  <!-- ==========================================================
+       SECTION 1 — the opening: what the map shows and why it matters
+       ========================================================== -->
+  <section class="section" id="section-1">
+    <h2>REPLACE: first section heading</h2>
+    <!-- REPLACE: opening paragraphs. Aim for 3–5 paragraphs before the first map. -->
+    <p class="lede">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+    incididunt ut labore et dolore magna aliqua.</p>
+    <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea
+    commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore
+    eu fugiat nulla pariatur.</p>
+    <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim
+    id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem.</p>
+  </section>
+
+  <!-- ==========================================================
+       THE INTERACTIVE MAP
+       index.html sits beside this file, so the relative path "./index.html"
+       works both locally and on a GitHub Pages sub-path.
+       Scroll or click inside the panel to use the map.
+       ========================================================== -->
+  <figure class="map-figure" id="map-1">
+    <div class="map-frame">
+      <iframe src="./index.html"
+              title="REPLACE: plain-language description of the interactive map"
+              loading="lazy"
+              allow="fullscreen">
+        <!-- Shown only if the browser refuses frames entirely -->
+        <p class="fallback">The interactive map needs a browser that allows embedded
+        pages. <a href="./index.html">Open it in a new tab</a>.</p>
+      </iframe>
+    </div>
+    <figcaption>
+      <span class="fig-title">Figure 1. REPLACE: map title.</span>
+      REPLACE: one or two sentences telling the reader what to do with the map and what to look for.
+      <span class="map-note">Data © OpenStreetMap contributors (ODbL); rivers from Natural Earth
+      (public domain). <a href="./index.html" target="_blank" rel="noopener">Open the map in a new
+      tab</a> for full-screen use.</span>
+    </figcaption>
+    <!-- Printed / non-JS fallback: swap in a PNG export of the map -->
+    <div class="fallback-print"><img src="./data-centres-bc.png" alt="REPLACE: static version of the map"></div>
+  </figure>
+
+  <!-- ==========================================================
+       SECTION 2 — read the map: the first finding
+       ========================================================== -->
+  <section class="section" id="section-2">
+    <h2>REPLACE: second section heading</h2>
+    <!-- REPLACE: what the reader should now see in the map, and the first finding. -->
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+    labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
+    laboris.</p>
+    <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
+    pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt
+    mollit anim id est laborum.</p>
+  </section>
+
+  <!-- ==========================================================
+     OPTIONAL — a full-width map moment. Un-comment and give it its own
+     scroll step (e.g. a zoomed view) if you make one.
+     <figure class="full-bleed">
+       <div class="map-frame"><iframe src="./index.html" title="..." loading="lazy"></iframe></div>
+       <figcaption><span class="fig-title">Figure 2. ...</span> ...</figcaption>
+     </figure>
+     ========================================================== -->
+
+  <!-- ==========================================================
+       SECTION 3 — complications, what the data cannot say
+       ========================================================== -->
+  <section class="section" id="section-3">
+    <h2>REPLACE: third section heading</h2>
+    <!-- REPLACE: limits of the data, surprises, what you would map next. -->
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+    labore et dolore magna aliqua.</p>
+
+    <h3>REPLACE: a sub-heading</h3>
+    <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea
+    commodo consequat.</p>
+  </section>
+
+  <!-- ==========================================================
+       DATA AND METHODS BOX — keep it short; link to methods.md for detail
+       ========================================================== -->
+  <aside class="data-note">
+    <h2>About the data and the map</h2>
+    <ul>
+      <li>REPLACE: what the layers are and who made them (e.g. volunteer-mapped OpenStreetMap
+      facilities, downloaded 2026-11-21).</li>
+      <li>REPLACE: what the numbers count, and where they came from.</li>
+      <li>REPLACE: one honest limit — what this map cannot support an argument about.</li>
+      <li>Full method and assumptions: <a href="./methods.md">methods.md</a>.</li>
+    </ul>
+  </aside>
+
+  <!-- ==========================================================
+       SECTION 4 — closing
+       ========================================================== -->
+  <section class="section" id="section-4">
+    <h2>REPLACE: closing heading</h2>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+    labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
+    laboris.</p>
+  </section>
+
+  <!-- ==========================================================
+       FOOTNOTES / SOURCES
+       ========================================================== -->
+  <section class="footnotes" id="notes">
+    <h2>Notes and sources</h2>
+    <ol>
+      <li>REPLACE: OpenStreetMap Canada, © OpenStreetMap contributors, Open Database Licence (ODbL),
+      accessed 21 November 2026.</li>
+      <li>REPLACE: Natural Earth, 1:10m rivers and central waterways, public domain.</li>
+      <li>REPLACE: any further citation, with the date you accessed it.</li>
+    </ol>
+  </section>
+
+</main>
+
+<footer class="colophon">
+  <p>REPLACE: course and instructor line, licence for the text (e.g. CC BY 4.0), and the date the
+  essay was last revised. Map code: <a href="./index.html">index.html</a> ·
+  Static figure: <a href="./data-centres-bc.png">data-centres-bc.png</a> ·
+  Methods: <a href="./methods.md">methods.md</a>.</p>
+</footer>
+
+</body>
+</html>
 
