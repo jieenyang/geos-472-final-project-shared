@@ -2,6 +2,7 @@
 
 Interactive Webmap:
 https://jieenyang.github.io/geos-472-final-project-shared/index.html
+https://jieenyang.github.io/geos-472-final-project-shared/case_study_1.1.html
 
 Narrative Essay:
 https://jieenyang.github.io/geos-472-final-project-shared/narrative_essay.html
