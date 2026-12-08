@@ -117,7 +117,7 @@
   <!-- creating a container with the id "map", which Maplibre will later supply the style json to. -->
   <div id="map"></div>
   <!-- creating a container called "controls", which include a reset button and a dropdown menu -->
-  <div id="controls">
+  <div id="controls" style="display: none;">
     
     <!-- creating the text label for heading -->
     <!-- <h3>All Fuel Treatment Filtering Options</h3> -->
@@ -197,6 +197,10 @@
       style: 'https://jieenyang.github.io/geos-472-final-project-shared/style.json',
       center: [-116.7887, 33.01591],
       zoom: 12.5
+    });
+
+    map.on('load', function() {
+      map.setLayoutProperty('satellite_imagery_layer', 'visibility', 'visible');
     });
 
     // PART 1.1: POPUP FUNCTION FOR CLICKED TREATMENT POLYGONS
@@ -517,6 +521,7 @@ for (const checkbox of causeCheckboxes) {
     
 // Wait until the map has loaded before applying filters
 map.on('load', function() {
+  
     yearSlider.noUiSlider.on('update', filteringLinearityAndYear);
     acreSlider.noUiSlider.on('update', filteringLinearityAndYear);
 
