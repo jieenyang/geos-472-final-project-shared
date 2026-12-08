@@ -562,17 +562,10 @@ document.getElementById('selectAllCauses').addEventListener('click', function() 
 
       // legend panel
       const x = 10, y = 10;
-      const legendWidth = 230, legendHeight = 185;
+      const legendWidth = 230, legendHeight = 140;
       noStroke();
       fill(255, 255, 255, 220);
       rect(x, y, legendWidth, legendHeight, 5);
-
-      // title font
-      fill(20);
-      textSize(12);
-      textStyle(BOLD);
-      // text("Historical Wildfires and Prescribed Fire Fuel Treatments in California (2010-2025)", x + 10, y + 8, legendWidth - 20, 50);
-      textStyle(NORMAL);
 
       // text font
       textSize(12);
@@ -580,12 +573,12 @@ document.getElementById('selectAllCauses').addEventListener('click', function() 
 
       noStroke();
       fill(255, 140, 133);
-      rect(x + 10, y + 58, 14, 14, 2);
+      rect(x + 10, y + 10, 14, 14, 2);
       fill(0);
       textSize(12);
-      text("Historical Wildfires", x + 30, y + 70);
+      text("Historical Wildfires", x + 30, y + 22);
 
-      text("Fuel Treatment Type:", x + 10, y + 90);
+      text("Fuel Treatment Type:", x + 10, y + 42);
 
       // an array of the four treatment types
       const treatment_rows = [
@@ -596,7 +589,7 @@ document.getElementById('selectAllCauses').addEventListener('click', function() 
       ];
 
       // positioning and labelling the four legend entries
-      let row_y_position = y + 100;
+      let row_y_position = y + 52;
       for (const [label, r, g, b] of treatment_rows) {
         noStroke();
         fill(r, g, b);
