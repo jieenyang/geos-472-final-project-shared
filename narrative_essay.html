@@ -3,249 +3,205 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>REPLACE: Essay title — Data centres, power plants and rivers in British Columbia</title>
-<meta name="description" content="REPLACE: one-sentence summary of the essay for search engines and link previews.">
+<title>Fire and Response: Wildfire and Fuel Treatment in California, 2010–2025</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
 <style>
-  /* ---------- One place to change the look ---------- */
   :root {
-    --measure: 68ch;          /* comfortable line length for body text */
-    --map-height: clamp(420px, 70vh, 720px);  /* interactive map height */
-    --ink: #1c1c1e;
-    --ink-soft: #5b5b60;
-    --paper: #fdfcf9;
-    --rule: #dcd8d0;
-    --accent: #2f5d50;        /* deep green — echoes the hydro/watershed theme */
-    --font-body: Georgia, "Times New Roman", serif;
-    --font-ui: system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --paper: #ede6d6;
+    --ink: #2b2420;
+    --ink-soft: #564d42;
+    --ember: #a7401f;
+    --ember-dark: #7c2d16;
+    --rule: #cdbfa4;
+    --card: #f5f0e4;
   }
 
-  /* ---------- Page shell ---------- */
   * { box-sizing: border-box; }
+
   body {
-    margin: 0; background: var(--paper); color: var(--ink);
-    font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.65;
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Spectral', Georgia, serif;
+    line-height: 1.7;
   }
-  main, header.masthead, footer.colophon { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem; }
 
-  /* ---------- Masthead ---------- */
-  header.masthead { padding-top: 3.5rem; padding-bottom: 1rem; }
+  .masthead {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 72px 24px 32px;
+    border-bottom: 1px solid var(--rule);
+  }
+
   .kicker {
-    font-family: var(--font-ui); font-size: .75rem; letter-spacing: .14em;
-    text-transform: uppercase; color: var(--accent); margin: 0 0 .75rem;
+    font-family: 'IBM Plex Sans Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: var(--ember-dark);
+    margin: 0 0 14px;
   }
-  h1 { font-size: clamp(1.9rem, 5vw, 2.9rem); line-height: 1.12; margin: 0 0 1rem; font-weight: 700; }
-  .standfirst { font-size: 1.1875rem; color: var(--ink-soft); margin: 0 0 1.5rem; font-style: italic; }
+
+  h1 {
+    font-size: 42px;
+    font-weight: 600;
+    line-height: 1.15;
+    margin: 0 0 18px;
+  }
+
+  .dek {
+    font-size: 19px;
+    font-style: italic;
+    color: var(--ink-soft);
+    margin: 0;
+    max-width: 58ch;
+  }
+
   .byline {
-    font-family: var(--font-ui); font-size: .8rem; color: var(--ink-soft);
-    border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
-    padding: .7rem 0; margin: 0 0 2.5rem;
+    font-family: 'IBM Plex Sans Condensed', sans-serif;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 28px;
   }
-  .byline span + span::before { content: " · "; margin: 0 .5em; }
 
-  /* ---------- Body sections ---------- */
-  section.section { margin: 0 0 2.5rem; }
-  h2 { font-family: var(--font-ui); font-size: 1.3rem; line-height: 1.25; margin: 0 0 1rem; }
-  h3 { font-family: var(--font-ui); font-size: 1.05rem; margin: 1.75rem 0 .6rem; }
-  section.section p { margin: 0 0 1.1rem; }
-  .lede { font-size: 1.125rem; }
-  a { color: var(--accent); }
+  main {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 48px 24px 24px;
+  }
 
-  /* ---------- Figures: the interactive map, images, tables ---------- */
-  figure { margin: 2.75rem 0; }
+  p {
+    font-size: 19px;
+    margin: 0 0 24px;
+  }
+
+  .essay-note {
+    font-family: 'IBM Plex Sans Condensed', sans-serif;
+    font-size: 13px;
+    color: var(--ink-soft);
+    background: var(--card);
+    border-left: 3px solid var(--ember);
+    padding: 12px 16px;
+    margin: 0 0 32px;
+  }
+
+  figure.map-embed {
+    width: 100vw;
+    max-width: 1100px;
+    margin: 48px calc(50% - 50vw);
+  }
+
+  @media (min-width: 1148px) {
+    figure.map-embed {
+      margin-left: calc(50% - 550px);
+      margin-right: calc(50% - 550px);
+    }
+  }
+
+  figure.map-embed iframe {
+    width: 100%;
+    height: 640px;
+    border: 1px solid var(--rule);
+    display: block;
+  }
+
   figcaption {
-    font-family: var(--font-ui); font-size: .8rem; line-height: 1.5;
-    color: var(--ink-soft); margin-top: .6rem;
-  }
-  figcaption .fig-title { font-weight: 600; color: var(--ink); }
-  .map-frame {
-    border: 1px solid var(--rule); border-radius: 4px; overflow: hidden;
-    background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.06);
-  }
-  .map-frame iframe { display: block; width: 100%; height: var(--map-height); border: 0; }
-  figure.full-bleed {
-    max-width: none; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
-    padding: 0 max(1.25rem, calc(50vw - 50% + 1.25rem));
-  }
-  figure.full-bleed iframe { height: min(85vh, 900px); }
-  figure img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
-  .map-note { font-family: var(--font-ui); font-size: .8rem; color: var(--ink-soft); }
-
-  /* ---------- Side note / data & methods box ---------- */
-  aside.data-note {
-    font-family: var(--font-ui); font-size: .875rem; line-height: 1.55;
-    background: #f2efe8; border-left: 3px solid var(--accent);
-    padding: 1.1rem 1.25rem; margin: 2.5rem 0;
-  }
-  aside.data-note h2 { font-size: 1rem; margin-bottom: .6rem; }
-  aside.data-note ul { margin: 0; padding-left: 1.1rem; }
-  aside.data-note li { margin-bottom: .45rem; }
-
-  /* ---------- Static-map fallback (shows only if the iframe cannot load) ---------- */
-  .fallback { display: block; padding: 2rem 1.25rem; text-align: center; font-family: var(--font-ui); font-size: .875rem; }
-
-  /* ---------- Footnotes and colophon ---------- */
-  .footnotes { font-family: var(--font-ui); font-size: .8125rem; color: var(--ink-soft);
-               border-top: 1px solid var(--rule); padding-top: 1.25rem; margin-top: 3rem; }
-  .footnotes ol { padding-left: 1.2rem; }
-  footer.colophon {
-    font-family: var(--font-ui); font-size: .8125rem; color: var(--ink-soft);
-    border-top: 1px solid var(--rule); margin-top: 2.5rem; padding-top: 1.25rem; padding-bottom: 4rem;
+    font-family: 'IBM Plex Sans Condensed', sans-serif;
+    font-size: 13px;
+    color: var(--ink-soft);
+    text-align: center;
+    padding: 10px 24px 0;
   }
 
-  /* ---------- Print ---------- */
-  @media print {
-    .map-frame iframe { display: none; }                     /* live map cannot print */
-    .fallback-print { display: block !important; }
-    body { background: #fff; }
+  .section-break {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 48px 0 32px;
+    color: var(--ember);
   }
-  .fallback-print { display: none; }
+
+  .section-break::before,
+  .section-break::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .todo {
+    font-family: 'IBM Plex Sans Condensed', sans-serif;
+    font-size: 14px;
+    color: var(--ink-soft);
+    background: repeating-linear-gradient(
+      135deg, var(--card), var(--card) 10px, #e6ddc8 10px, #e6ddc8 20px
+    );
+    border: 1px dashed var(--rule);
+    padding: 16px 18px;
+    margin: 0 0 32px;
+  }
+
+  .bib {
+    font-family: 'IBM Plex Sans Condensed', sans-serif;
+    font-size: 14px;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--rule);
+    padding-top: 24px;
+    margin-top: 48px;
+  }
+
+  .bib p { font-size: 14px; margin-bottom: 10px; }
 </style>
 </head>
 <body>
 
-<!-- ==========================================================
-     MASTHEAD — title, one-line summary, authors, date
-     ========================================================== -->
 <header class="masthead">
-  <p class="kicker">REPLACE: course / series name</p>
-  <h1>REPLACE: the essay title</h1>
-  <p class="standfirst">REPLACE: Lorem ipsum dolor sit amet, consectetur adipiscing elit — the one
-  sentence that tells a reader what they will learn.</p>
-  <p class="byline">
-    <span>By REPLACE names</span>
-    <span>November 2026</span>
-    <span><a href="./index.html">Open the map full screen</a></span>
-  </p>
+  <p class="kicker">GEOS 472 &middot; Final Project</p>
+  <h1>Fire and Response</h1>
+  <p class="dek">How a decade of California wildfires has reshaped where, how large, and how linear fuel treatments on the ground have become.</p>
+  <p class="byline">A narrative cartography project &middot; Fall 2026</p>
 </header>
 
 <main>
 
-  <!-- ==========================================================
-       SECTION 1 — the opening: what the map shows and why it matters
-       ========================================================== -->
-  <section class="section" id="section-1">
-    <h2>REPLACE: first section heading</h2>
-    <!-- REPLACE: opening paragraphs. Aim for 3–5 paragraphs before the first map. -->
-    <p class="lede">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
-    incididunt ut labore et dolore magna aliqua.</p>
-    <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea
-    commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore
-    eu fugiat nulla pariatur.</p>
-    <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim
-    id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem.</p>
-  </section>
+  <p>
+    Over the last decade, North America has seen an increase in wildfire frequency and intensity (Coop et al., 2026). One of the most devastating wildfires was the Camp Fire of 2018 in Northern California, which killed 85 people and displaced over 50,000 residents from several communities in Butte County. This tragedy, alongside other wildfires in the unprecedented fire season of late 2018, prompted new initiatives on the planning of fuel treatment projects in California. These new initiatives include identifying priority locations for fuel reduction projects (Newsom, 2019), creating defensible space along the state&rsquo;s highway system, setting new goals for annual fuel treatment acreage (California Wildfire and Forest Resilience Task Force, 2021), and expanding the use of beneficial fire (California Wildfire and Forest Resilience Task Force, 2022), among many others. As documented in a growing body of research, the benefits of such fuel treatment projects include reducing wildfire severity, slowing fire spread, and mitigating smoke emissions (Higuera-Mendieta &amp; Burke, 2026; Van Dusen et al., 2026).
+  </p>
 
-  <!-- ==========================================================
-       THE INTERACTIVE MAP
-       index.html sits beside this file, so the relative path "./index.html"
-       works both locally and on a GitHub Pages sub-path.
-       Scroll or click inside the panel to use the map.
-       ========================================================== -->
-  <figure class="map-figure" id="map-1">
-    <div class="map-frame">
-      <iframe src="./index.html"
-              title="REPLACE: plain-language description of the interactive map"
-              loading="lazy"
-              allow="fullscreen">
-        <!-- Shown only if the browser refuses frames entirely -->
-        <p class="fallback">The interactive map needs a browser that allows embedded
-        pages. <a href="./index.html">Open it in a new tab</a>.</p>
-      </iframe>
-    </div>
-    <figcaption>
-      <span class="fig-title">Figure 1. REPLACE: map title.</span>
-      REPLACE: one or two sentences telling the reader what to do with the map and what to look for.
-      <span class="map-note">Data © OpenStreetMap contributors (ODbL); rivers from Natural Earth
-      (public domain). <a href="./index.html" target="_blank" rel="noopener">Open the map in a new
-      tab</a> for full-screen use.</span>
-    </figcaption>
-    <!-- Printed / non-JS fallback: swap in a PNG export of the map -->
-    <div class="fallback-print"><img src="./data-centres-bc.png" alt="REPLACE: static version of the map"></div>
+  <div class="essay-note">
+    Note to self / group: this is a seed draft to confirm the embed works and the tone reads right &mdash; replace this box and keep writing from here. The map below is live and fully interactive; try the filters.
+  </div>
+
+  <figure class="map-embed">
+    <!-- Replace src with your public GitHub Pages URL once the map repo is live under the class org,
+         e.g. https://UBC-GEOS472-Fall2026.github.io/<your-repo-name>/ -->
+    <iframe src="index.html" title="Interactive map of California wildfires and prescribed fire fuel treatments, 2010–2025" loading="lazy"></iframe>
+    <figcaption>Historical wildfire perimeters and prescribed fire fuel treatments across California, 2010&ndash;2025. Filter by year, wildfire size, cause, and treatment geometry.</figcaption>
   </figure>
 
-  <!-- ==========================================================
-       SECTION 2 — read the map: the first finding
-       ========================================================== -->
-  <section class="section" id="section-2">
-    <h2>REPLACE: second section heading</h2>
-    <!-- REPLACE: what the reader should now see in the map, and the first finding. -->
-    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-    labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
-    laboris.</p>
-    <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
-    pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt
-    mollit anim id est laborum.</p>
-  </section>
+  <p>
+    A number of existing studies investigate the relationship between specific spatial characteristics of fuel treatments and their effectiveness; however, to our knowledge, few studies investigate the relationship between the location of past wildfire events and the planning of fuel treatment locations and their spatial characteristics. We ask: have wildfires in California from 2010 to 2025 influenced the implementation of fuel treatments on the ground &mdash; namely, in terms of their size, distribution, or linearity?
+  </p>
 
-  <!-- ==========================================================
-     OPTIONAL — a full-width map moment. Un-comment and give it its own
-     scroll step (e.g. a zoomed view) if you make one.
-     <figure class="full-bleed">
-       <div class="map-frame"><iframe src="./index.html" title="..." loading="lazy"></iframe></div>
-       <figcaption><span class="fig-title">Figure 2. ...</span> ...</figcaption>
-     </figure>
-     ========================================================== -->
+  <div class="section-break">&middot; &middot; &middot;</div>
 
-  <!-- ==========================================================
-       SECTION 3 — complications, what the data cannot say
-       ========================================================== -->
-  <section class="section" id="section-3">
-    <h2>REPLACE: third section heading</h2>
-    <!-- REPLACE: limits of the data, surprises, what you would map next. -->
-    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-    labore et dolore magna aliqua.</p>
+  <div class="todo">
+    Next section: walk the reader into the Camp Fire case specifically &mdash; origin, extent, aftermath &mdash; before zooming out to the pre/post-treatment comparison. This is where the second map or a second embedded view of this same map (different center/zoom/filters) could go, per your proposal&rsquo;s five-stage structure.
+  </div>
 
-    <h3>REPLACE: a sub-heading</h3>
-    <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea
-    commodo consequat.</p>
-  </section>
-
-  <!-- ==========================================================
-       DATA AND METHODS BOX — keep it short; link to methods.md for detail
-       ========================================================== -->
-  <aside class="data-note">
-    <h2>About the data and the map</h2>
-    <ul>
-      <li>REPLACE: what the layers are and who made them (e.g. volunteer-mapped OpenStreetMap
-      facilities, downloaded 2026-11-21).</li>
-      <li>REPLACE: what the numbers count, and where they came from.</li>
-      <li>REPLACE: one honest limit — what this map cannot support an argument about.</li>
-      <li>Full method and assumptions: <a href="./methods.md">methods.md</a>.</li>
-    </ul>
-  </aside>
-
-  <!-- ==========================================================
-       SECTION 4 — closing
-       ========================================================== -->
-  <section class="section" id="section-4">
-    <h2>REPLACE: closing heading</h2>
-    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-    labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
-    laboris.</p>
-  </section>
-
-  <!-- ==========================================================
-       FOOTNOTES / SOURCES
-       ========================================================== -->
-  <section class="footnotes" id="notes">
-    <h2>Notes and sources</h2>
-    <ol>
-      <li>REPLACE: OpenStreetMap Canada, © OpenStreetMap contributors, Open Database Licence (ODbL),
-      accessed 21 November 2026.</li>
-      <li>REPLACE: Natural Earth, 1:10m rivers and central waterways, public domain.</li>
-      <li>REPLACE: any further citation, with the date you accessed it.</li>
-    </ol>
-  </section>
+  <div class="bib">
+    <p><strong>Works cited</strong></p>
+    <p>California Wildfire and Forest Resilience Task Force. (2021).</p>
+    <p>California Wildfire and Forest Resilience Task Force. (2022).</p>
+    <p>Coop, J. D., et al. (2026).</p>
+    <p>Higuera-Mendieta, I., &amp; Burke, M. (2026).</p>
+    <p>Newsom, G. (2019).</p>
+    <p>Van Dusen, M. E., et al. (2026).</p>
+  </div>
 
 </main>
 
-<footer class="colophon">
-  <p>REPLACE: course and instructor line, licence for the text (e.g. CC BY 4.0), and the date the
-  essay was last revised. Map code: <a href="./index.html">index.html</a> ·
-  Static figure: <a href="./data-centres-bc.png">data-centres-bc.png</a> ·
-  Methods: <a href="./methods.md">methods.md</a>.</p>
-</footer>
-
 </body>
 </html>
-
