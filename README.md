@@ -16,6 +16,8 @@ https://jieenyang.github.io/geos-472-final-project-shared/case_study_3.1.html
 
 https://jieenyang.github.io/geos-472-final-project-shared/case_study_4.1.html
 
+https://jieenyang.github.io/geos-472-final-project-shared/case_study_4.2.html
+
 Narrative Essay:
 https://jieenyang.github.io/geos-472-final-project-shared/narrative_essay.html
 
