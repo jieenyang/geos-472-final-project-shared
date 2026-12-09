@@ -398,7 +398,7 @@ if (selectedCauses.length === 0) {
 // Applying the combined filters to wildfire perimeters
 map.setFilter('ca_wildfires_fill', combinedWildfireFilter);
 
-map.setFilter('ca_wildfires_fill', ['all', map.getFilter('ca_wildfires_fill'), ['==', ['get', 'FIRE_NAME'], 'PARK']]);
+map.setFilter('ca_wildfires_fill', ['all', map.getFilter('ca_wildfires_fill'), ['==', ['get', 'FIRE_NAME'], 'CALDOR']]);
       
       // here I use 'all' to check if YEAR matches within the maximum and minimum of the slider.
       // As a result, the syntax is slightly different, changing from ['in', value, property] to ['==', property, value].
