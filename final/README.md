@@ -8,6 +8,8 @@ High-level Interactive Webmap and Case Studies of Notable Wildfires and Fuel Tre
 
 https://jieenyang.github.io/geos-472-final-project-shared/index.html
 
+<img width="1127" height="622" alt="image" src="https://github.com/user-attachments/assets/3ce01762-a2f7-482e-aaf7-d20446a2582c" />
+
 https://jieenyang.github.io/geos-472-final-project-shared/case_study_1.1.html
 
 https://jieenyang.github.io/geos-472-final-project-shared/case_study_1.2.html
