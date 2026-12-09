@@ -12,6 +12,10 @@ https://jieenyang.github.io/geos-472-final-project-shared/case_study_1.3.html
 
 https://jieenyang.github.io/geos-472-final-project-shared/case_study_2.1.html
 
+https://jieenyang.github.io/geos-472-final-project-shared/case_study_2.2.html
+
+https://jieenyang.github.io/geos-472-final-project-shared/case_study_2.3.html
+
 https://jieenyang.github.io/geos-472-final-project-shared/case_study_3.1.html
 
 https://jieenyang.github.io/geos-472-final-project-shared/case_study_4.1.html
