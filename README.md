@@ -8,7 +8,7 @@ High-level Interactive Webmap:
 
 https://jieenyang.github.io/geos-472-final-project-shared/index.html
 
-<img width="1127" height="625" alt="image" src="images/interative_map.png" />
+<img width="1127" height="625" alt="main map" src="images/interative_map.png" />
 
 Case Studies of Notable Wildfires and Fuel Treatments:
 
@@ -32,7 +32,7 @@ https://jieenyang.github.io/geos-472-final-project-shared/case_study_4.2.html
 
 https://jieenyang.github.io/geos-472-final-project-shared/case_study_4.3.html
 
-<img src="images/case_studies.png" />
+<img alt="case studies" src="images/case_studies.png" />
 
 Wildfires (2010-2025):
 
