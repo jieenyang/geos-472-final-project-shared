@@ -32,7 +32,7 @@ https://jieenyang.github.io/geos-472-final-project-shared/case_study_4.2.html
 
 https://jieenyang.github.io/geos-472-final-project-shared/case_study_4.3.html
 
-<img alt="case studies" src="images/case_studies.png" />
+<img alt="case studies" src="images/case_studies_maps.png" />
 
 Wildfires (2010-2025):
 
