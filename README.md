@@ -32,8 +32,6 @@ https://jieenyang.github.io/geos-472-final-project-shared/case_study_4.2.html
 
 https://jieenyang.github.io/geos-472-final-project-shared/case_study_4.3.html
 
-<img alt="case studies" src="images/case_studies.png" />
-
 Wildfires (2010-2025):
 
 https://jieenyang.github.io/geos-472-final-project-shared/2010_2025_wildfires_EPSG4326_simplified.geojson
