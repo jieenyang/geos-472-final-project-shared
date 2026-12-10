@@ -10,6 +10,10 @@ https://jieenyang.github.io/geos-472-final-project-shared/index.html
 
 <img width="1127" height="625" alt="image" src="https://github.com/user-attachments/assets/4c93c32d-2f8c-407e-ae6f-3e08ffcbab2a" />
 
+<img width="1127" height="625" alt="image" src="images/interative_map.png" />
+
+<img src="images/interative_map.png" alt="Pile Burn" style="width: 100%; display: block;">
+
 Case Studies of Notable Wildfires and Fuel Treatments:
 
 https://jieenyang.github.io/geos-472-final-project-shared/case_study_1.1.html
